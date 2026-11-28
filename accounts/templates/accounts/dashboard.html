@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #172b4d;
+        }
+
+        nav {
+            background: #14294f;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav h3 {
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome small {
+            color: #078b91;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .welcome h1 {
+            margin: 8px 0;
+            font-size: 30px;
+        }
+
+        .welcome p {
+            color: #788397;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            font-size: 17px;
+        }
+
+        .card p {
+            color: #788397;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .card a {
+            display: inline-block;
+            background: #078b91;
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 650px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            nav a {
+                margin: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h3>Smart Internship</h3>
+
+    <div>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="/admin/password_change/">My Profile</a>
+        <a href="#">Internship Requests</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="welcome">
+        <small>STUDENT WORKSPACE</small>
+
+        <h1>Hello, {{ user.username }} 👋</h1>
+
+        <p>Welcome to your Smart Internship Management System.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>📋 My Requests</h3>
+
+            <p>
+                Submit an internship application
+                and follow its review status.
+            </p>
+
+            <a href="#">View my requests</a>
+        </div>
+
+        <div class="card">
+            <h3>➕ New Application</h3>
+
+            <p>
+                Send your internship request
+                to the lecturer for review.
+            </p>
+
+            <a href="#">Create request</a>
+        </div>
+
+        <div class="card">
+            <h3>👤 My Profile</h3>
+
+            <p>
+                View your account and assigned
+                role information.
+            </p>
+
+            <a href="/admin/password_change/">View profile</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

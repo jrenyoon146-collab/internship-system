@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecturer Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #263238;
+        }
+
+        nav {
+            background: #102b5c;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            padding: 45px 8%;
+        }
+
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 240px;
+            box-shadow: 0 3px 12px #00000012;
+        }
+
+        .card a {
+            display: inline-block;
+            background: #159e9a;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <strong>Smart Internship</strong>
+    <div>
+        <a href="/lecturer/">Dashboard</a>
+        <a href="/logout/">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h4>LECTURER WORKSPACE</h4>
+    <h1>Hello, {{ user.username }} 👋</h1>
+    <p>Welcome to your Smart Internship Management System.</p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>📋 Review Queue</h3>
+            <p>Review internship applications submitted by students.</p>
+            <a href="#">View Requests</a>
+        </div>
+
+        <div class="card">
+            <h3>👤 My Profile</h3>
+            <p>View your account and assigned role information.</p>
+            <a href="/admin/password_change/">View Profile</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
